@@ -64,7 +64,7 @@
   # bottom       ⬇️正下方
   # bottomRight  ↘️右下角
   swipeUpTextCenter: 'top',
-  swipeDownTextCenter: 'hide',
+  swipeDownTextCenter: 'bottom',
 
 
   # toolbar 按钮配置
@@ -123,16 +123,6 @@
 
     uppercased: { systemImageName: 'shift.fill', },
     capsLocked: { systemImageName: { ios: 'capslock.fill', android: 'shift_lock'}, },
-
-    preediting: {
-      action: { character: "'" },
-      systemImageName: { ios: 'square.and.line.vertical.and.square', android: 'split_scene'},
-      text: '分词',
-
-      # action: 'tab',
-      # systemImageName: { ios: 'arrow.right.to.line', android: 'keyboard_tab'},
-      # text: 'Tab',
-    },
 
     OnAlphabetic: {
       systemImageName: 'shift',

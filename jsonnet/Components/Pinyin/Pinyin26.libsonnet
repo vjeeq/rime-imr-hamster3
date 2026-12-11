@@ -1,6 +1,6 @@
 local keyboardLayoutBuilder = import '../../Styles/KeyboardLayout.libsonnet';
 local buttons = import '../../Buttons/Layout26.libsonnet';
-local commonButtons = import '../../Buttons/Common.libsonnet';
+local commonButtons = import '../../Buttons/Common26.libsonnet';
 local settings = import '../../Settings.libsonnet';
 local basicStyle = import '../../Styles/BasicStyle.libsonnet';
 local preedit = import '../Preedit.libsonnet';
@@ -87,18 +87,30 @@ local keyboardLayout(isDark, keyboardType) =
       ],
     } },
     { HStack: {
-      subviews: keyboardLayoutBuilder.bottomLeftButtons(prepare(commonButtons.numericButton), defaultWidth='225/1125') + [
-        {
-          Cell: prepare(commonButtons.commaButton),
-          extraParam: { size: { width: '112.5/1125' } } + basicStyle.hintStyleSize + { swipeTextFollowSetting: false },
-        },
-        keyboardLayoutBuilder.space(prepare(commonButtons.spaceButton), spaceLabel, isDark),
+      subviews: (
+        if settings.showGlobeButton then [
+          {
+            Cell: prepare(commonButtons.iOSNextKeyboardButton),
+            style: basicStyle.systemStyle,
+            extraParam: { size: { width: { percentage: 0.1 } } },
+          },
+        ] else []
+      ) + [
         {
           Cell: prepare(getSwitchButton(keyboardType)),
           style: basicStyle.systemStyle,
-          extraParam: { size: { width: '112.5/1125' } },
+          extraParam: { size: { width: '200/1125' } },
         },
-        { Cell: prepare(commonButtons.enterButton), style: basicStyle.colorStyle, extraParam: { size: { width: '250/1125' } } },
+        {
+          Cell: prepare(commonButtons.commaButton),
+          extraParam: { size: { width: '130/1125' } } + basicStyle.hintStyleSize + { swipeTextFollowSetting: false },
+        },
+        keyboardLayoutBuilder.space(prepare(commonButtons.spaceButton), spaceLabel, isDark),
+        {
+          Cell: prepare(commonButtons.semicolonButton),
+          extraParam: { size: { width: '168.75/1125' } } + basicStyle.hintStyleSize,
+        },
+        { Cell: prepare(commonButtons.enterButton), style: basicStyle.colorStyle, extraParam: { size: { width: '218.75/1125' } } },
       ],
     } },
   ];

@@ -46,6 +46,11 @@ local keySoundConfig = {
 local config = {
   author: '罗滋宽',
   schemaVersion: 2,
+  fontFace: [
+    { url: 'TumanPUA.ttf' },
+    { url: 'PlangothicP1-Regular.ttf' },
+    { url: 'PlangothicP2-Regular.ttf' },
+  ],
 } + {
   [name]: {
     phone: {

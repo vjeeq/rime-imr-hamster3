@@ -4,7 +4,9 @@
 # 修改完成后，保存本文件，然后回到皮肤界面，
 # 长按皮肤，选择「运行 main.jsonnet」生效。
 #
-# 包含中文26键布局和英文26键布局中的字母键
+# 26 键布局
+# 无 preedit 时 = 符号版
+# 有 preedit 时 = 拼音提示版
 # =====================================
 
 local colors = import '../Constants/Colors.libsonnet';
@@ -21,10 +23,6 @@ local settings = import '../Settings.libsonnet';
       action: { character: 'q' },
       uppercased: { action: { character: 'Q' } },
       swipeUp: { action: { character: '1' } },
-      swipeDown: {
-        action: 'tab',
-        systemImageName: { ios: 'arrow.right.to.line', android: 'keyboard_tab'}
-      },
       longPress: [
         { action: { character: 'Q' } },
       ],
@@ -102,7 +100,6 @@ local settings = import '../Settings.libsonnet';
       action: { character: 'i' },
       uppercased: { action: { character: 'I' } },
       swipeUp: { action: { character: '8' } },
-      swipeDown: { action: { character: '|' } },
       longPress: [
         { action: { character: 'I' } },
       ],
@@ -114,7 +111,6 @@ local settings = import '../Settings.libsonnet';
       action: { character: 'o' },
       uppercased: { action: { character: 'O' } },
       swipeUp: { action: { character: '9' } },
-      swipeDown: { action: { character: '<' } },
       longPress: [
         { action: { character: 'O' } },
       ],
@@ -126,7 +122,6 @@ local settings = import '../Settings.libsonnet';
       action: { character: 'p' },
       uppercased: { action: { character: 'P' } },
       swipeUp: { action: { character: '0' } },
-      swipeDown: { action: { character: '>' } },
       longPress: [
         { action: { character: 'P' } },
       ],
@@ -139,15 +134,14 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'a' },
       uppercased: { action: { character: 'A' } },
-      swipeUp: { action: { character: '!' } },
-      swipeDown: {
-        action: { shortcut: '#selectText' },
-        text: '全',
-        systemImageName: { ios: 'selection.pin.in.out', android: 'select_all'},
+      swipeUp: { action: { character: '~' } },
+      swipeDown: { action: { character: '`' } },
+      OnAlphabetic: {
+        swipeUp: { action: { character: '~' } },
+        swipeDown: { action: { character: '`' } },
       },
       longPress: [
-        { action: { character: 'A' }, selected: true },
-        { action: { shortcut: '#左手模式' }, systemImageName: { ios: 'keyboard.onehanded.left', android: 'mobile_hand_left'} },
+        { action: { character: 'A' } },
       ],
     },
   },
@@ -156,8 +150,10 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 's' },
       uppercased: { action: { character: 'S' } },
-      swipeUp: { action: { character: '^' } },
-      swipeDown: { action: { character: '%' } },
+      swipeUp: { action: { character: ':' }, text: '：', center: { x: 0.5, y: 0.23 }, insets: { left: 2.241, right: -2.241 } },
+      OnAlphabetic: {
+        swipeUp: { action: { character: ':' }, text: ':', insets: { left: 0, right: 0 } },
+      },
       longPress: [
         { action: { character: 'S' } },
       ],
@@ -168,8 +164,7 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'd' },
       uppercased: { action: { character: 'D' } },
-      swipeUp: { action: { character: '/' } },
-      swipeDown: { action: { character: '\\' } },
+      swipeUp: { action: { character: '"' }, text: '"', center: { x: 0.5, y: 0.23 } },
       longPress: [
         { action: { character: 'D' } },
       ],
@@ -180,8 +175,12 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'f' },
       uppercased: { action: { character: 'F' } },
-      swipeUp: { action: { character: ';' } },
-      swipeDown: { action: { character: ':' } },
+      swipeUp: { action: { character: '<' }, text: '《', center: { x: 0.5, y: 0.23 }, insets: { left: -2.232, right: 2.232 } },
+      swipeDown: { action: { character: '>' }, text: '》', center: { x: 0.5, y: 0.77 }, insets: { left: 2.232, right: -2.232 } },
+      OnAlphabetic: {
+        swipeUp: { action: { character: '<' }, text: '<', insets: { left: 0, right: 0 } },
+        swipeDown: { action: { character: '>' }, text: '>', insets: { left: 0, right: 0 } },
+      },
       longPress: [
         { action: { character: 'F' } },
       ],
@@ -192,8 +191,12 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'g' },
       uppercased: { action: { character: 'G' } },
-      swipeUp: { action: { character: '(' } },
-      swipeDown: { action: { character: ')' } },
+      swipeUp: { action: { character: '(' }, text: '（', center: { x: 0.5, y: 0.23 }, insets: { left: -2.529, right: 2.529 } },
+      swipeDown: { action: { character: ')' }, text: '）', center: { x: 0.5, y: 0.77 }, insets: { left: 2.529, right: -2.529 } },
+      OnAlphabetic: {
+        swipeUp: { action: { character: '(' }, text: '(', insets: { left: 0, right: 0 } },
+        swipeDown: { action: { character: ')' }, text: ')', insets: { left: 0, right: 0 } },
+      },
       longPress: [
         { action: { character: 'G' } },
       ],
@@ -204,8 +207,12 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'h' },
       uppercased: { action: { character: 'H' } },
-      swipeUp: { action: { character: '-' } },
-      swipeDown: { action: { character: '_' } },
+      swipeUp: { action: { character: '[' }, text: '【', center: { x: 0.5, y: 0.23 }, insets: { left: -2.862, right: 2.862 } },
+      swipeDown: { action: { character: ']' }, text: '】', center: { x: 0.5, y: 0.77 }, insets: { left: 2.835, right: -2.835 } },
+      OnAlphabetic: {
+        swipeUp: { action: { character: '[' }, text: '[', insets: { left: 0, right: 0 } },
+        swipeDown: { action: { character: ']' }, text: ']', insets: { left: 0, right: 0 } },
+      },
       longPress: [
         { action: { character: 'H' } },
       ],
@@ -216,8 +223,12 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'j' },
       uppercased: { action: { character: 'J' } },
-      swipeUp: { action: { character: '#' } },
-      swipeDown: { action: { character: '+' } },
+      swipeUp: { action: { character: '{' }, text: '「', center: { x: 0.5, y: 0.23 }, insets: { left: -2.790, right: 2.790 } },
+      swipeDown: { action: { character: '}' }, text: '」', center: { x: 0.5, y: 0.77 }, insets: { left: 2.763, right: -2.763 } },
+      OnAlphabetic: {
+        swipeUp: { action: { character: '{' }, text: '{', insets: { left: 0, right: 0 } },
+        swipeDown: { action: { character: '}' }, text: '}', insets: { left: 0, right: 0 } },
+      },
       longPress: [
         { action: { character: 'J' } },
       ],
@@ -228,8 +239,10 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'k' },
       uppercased: { action: { character: 'K' } },
-      swipeUp: { action: { character: '{' } },
-      swipeDown: { action: { character: '}' } },
+      swipeUp: { action: { character: '!' }, text: '！', center: { x: 0.5, y: 0.23 }, insets: { left: 2.250, right: -2.250 } },
+      OnAlphabetic: {
+        swipeUp: { action: { character: '!' }, text: '!', insets: { left: 0, right: 0 } },
+      },
       longPress: [
         { action: { character: 'K' } },
       ],
@@ -240,11 +253,12 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'l' },
       uppercased: { action: { character: 'L' } },
-      swipeUp: { action: { character: '"' } },
-      swipeDown: { action: { character: "'" } },
+      swipeUp: { action: { character: '?' }, text: '？', center: { x: 0.5, y: 0.23 }, insets: { left: 2.025, right: -2.025 } },
+      OnAlphabetic: {
+        swipeUp: { action: { character: '?' }, text: '?', insets: { left: 0, right: 0 } },
+      },
       longPress: [
-        { action: { shortcut: '#右手模式' }, systemImageName: { ios: 'keyboard.onehanded.right', android: 'mobile_hand'} },
-        { action: { character: 'L' }, selected: true },
+        { action: { character: 'L' } },
       ],
     },
   },
@@ -255,11 +269,10 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'z' },
       uppercased: { action: { character: 'Z' } },
-      swipeUp: { action: { character: '@' } },
-      swipeDown: {
-        action: { shortcut: '#undo' },
-        text: '撤',
-        systemImageName: { ios: 'arrow.uturn.left', android: 'undo'}
+      swipeUp: { action: { character: '_' }, text: '——' },
+      swipeDown: { action: { character: '@' } },
+      OnAlphabetic: {
+        swipeUp: { action: { character: '_' }, text: '_' },
       },
       longPress: [
         { action: { character: 'Z' } },
@@ -271,12 +284,8 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'x' },
       uppercased: { action: { character: 'X' } },
-      swipeUp: { action: { character: '*' } },
-      swipeDown: {
-        action: { shortcut: '#cut' },
-        text: '剪',
-        systemImageName: { ios: 'scissors', android: 'content_cut'}
-      },
+      swipeUp: { action: { character: '-' }, center: { x: 0.5, y: 0.23 } },
+      swipeDown: { action: { character: '#' } },
       longPress: [
         { action: { character: 'X' } },
       ],
@@ -287,12 +296,8 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'c' },
       uppercased: { action: { character: 'C' } },
-      swipeUp: { action: { character: '`' } },
-      swipeDown: {
-        action: { shortcut: '#copy' },
-        text: '复',
-        systemImageName: { ios: 'doc.on.doc', android: 'content_copy'}
-      },
+      swipeUp: { action: { character: '+' } },
+      swipeDown: { action: { character: '&' } },
       longPress: [
         { action: { character: 'C' } },
       ],
@@ -303,11 +308,11 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'v' },
       uppercased: { action: { character: 'V' } },
-      swipeUp: { action: { character: '=' } },
-      swipeDown: {
-        action: { shortcut: '#paste' },
-        text: '贴',
-        systemImageName: { ios: 'doc.on.clipboard', android: 'content_paste'}
+      swipeUp: { action: { character: '*' } },
+      swipeDown: { action: { character: '$' }, text: '¥' },
+      OnAlphabetic: {
+        swipeUp: { action: { character: '*' }, text: '*' },
+        swipeDown: { action: { character: '$' }, text: '$' },
       },
       longPress: [
         { action: { character: 'V' } },
@@ -319,8 +324,12 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'b' },
       uppercased: { action: { character: 'B' } },
-      swipeUp: { action: { character: '[' } },
-      swipeDown: { action: { character: ']' } },
+      swipeUp: { action: { character: '/' } },
+      swipeDown: { action: { character: '\\' }, text: '、', insets: { left: 2.862, right: -2.862 } },
+      OnAlphabetic: {
+        swipeUp: { action: { character: '/' }, text: '/', insets: { left: 0, right: 0 } },
+        swipeDown: { action: { character: '\\' }, text: '\\', insets: { left: 0, right: 0 } },
+      },
       longPress: [
         { action: { character: 'B' } },
       ],
@@ -331,8 +340,8 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'n' },
       uppercased: { action: { character: 'N' } },
-      swipeUp: { action: { character: '&' } },
-      swipeDown: { action: { character: '~' } },
+      swipeUp: { action: { character: '=' }, center: { x: 0.5, y: 0.23 } },
+      swipeDown: { action: { character: '%' } },
       longPress: [
         { action: { character: 'N' } },
       ],
@@ -343,11 +352,23 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'm' },
       uppercased: { action: { character: 'M' } },
-      swipeUp: { action: { character: '?' } },
-      swipeDown: { action: { character: '$' } },
+      swipeUp: { action: { character: '^' }, text: '……', center: { x: 0.5, y: 0.23 } },
+      swipeDown: { action: { character: '|' } },
+      OnAlphabetic: {
+        swipeUp: { action: { character: '^' }, text: '^' },
+      },
       longPress: [
         { action: { character: 'M' } },
       ],
     },
   },
+
+  letterButtons: [
+    self.qButton, self.wButton, self.eButton, self.rButton, self.tButton,
+    self.yButton, self.uButton, self.iButton, self.oButton, self.pButton,
+    self.aButton, self.sButton, self.dButton, self.fButton, self.gButton,
+    self.hButton, self.jButton, self.kButton, self.lButton,
+    self.zButton, self.xButton, self.cButton, self.vButton, self.bButton,
+    self.nButton, self.mButton,
+  ],
 }

@@ -80,8 +80,6 @@ local newFloatingKeyboardButtonBackgroundStyle(isDark=false, isPad=false, params
     normalColor: colors.standardButtonBackgroundColor,
     highlightColor: colors.standardButtonHighlightedBackgroundColor,
     cornerRadius: buttonCornerRadius,
-    normalLowerEdgeColor: colors.lowerEdgeOfButtonNormalColor,
-    highlightLowerEdgeColor: colors.lowerEdgeOfButtonHighlightColor,
   } + params, isDark),
 };
 
@@ -102,8 +100,6 @@ local alphabeticButtonBackgroundStyleName = 'alphabeticButtonBackgroundStyle';
 local geometry(normal, highlight) = {
   buttonStyleType: 'geometry',
   normalColor: normal, highlightColor: highlight, cornerRadius: buttonCornerRadius,
-  normalLowerEdgeColor: colors.lowerEdgeOfButtonNormalColor,
-  highlightLowerEdgeColor: colors.lowerEdgeOfButtonHighlightColor,
 };
 
 
@@ -191,8 +187,6 @@ local newLongPressSymbolsSelectedBackgroundStyle(isDark=false, params={}) = {
     normalColor: colors.standardCalloutSelectedBackgroundColor,
     highlightColor: colors.standardCalloutSelectedBackgroundColor,
     cornerRadius: buttonCornerRadius,
-    normalLowerEdgeColor: colors.lowerEdgeOfButtonNormalColor,
-    highlightLowerEdgeColor: colors.lowerEdgeOfButtonHighlightColor,
   } + params, isDark),
 };
 

@@ -141,8 +141,8 @@
       action: { sendKeys: 'Control+Shift+dollar' },
     },
     {
-      name: '全半',
-      action: { sendKeys: 'Control+Shift+5' },
+      name: '编码拆/全拆',
+      action: { sendKeys: 'Control+Shift+percent' },
     },
   ]
 

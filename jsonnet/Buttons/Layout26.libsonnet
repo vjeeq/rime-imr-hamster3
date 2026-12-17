@@ -151,7 +151,7 @@ local settings = import '../Settings.libsonnet';
       action: { character: 's' },
       uppercased: { action: { character: 'S' } },
       swipeUp: { action: { character: ':' }, text: '：', center: { x: 0.5, y: 0.23 }, insets: { left: 2.241, right: -2.241 } },
-      swipeDown: { action: { character: '`' }, text: '｀' },
+      swipeDown: { action: { character: '`' }, text: '·' },
       OnAlphabetic: {
         swipeUp: { text: ':', insets: { left: 0, right: 0 } },
         swipeDown: { text: '`' },
@@ -323,7 +323,7 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'v' },
       uppercased: { action: { character: 'V' } },
-      swipeUp: { action: { character: '\\' }, text: '、', center: { x: 0.5, y: 0.23 }, insets: { left: 2.862, right: -2.862 } },
+      swipeUp: { action: { character: '\\' }, text: '、', center: { x: 0.5, y: 0.18 }, insets: { left: 2.862, right: -2.862 } },
       swipeDown: { action: { character: '$' }, text: '¥' },
       OnAlphabetic: {
         swipeUp: { text: '\\', insets: { left: 0, right: 0 } },
@@ -339,7 +339,7 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'b' },
       uppercased: { action: { character: 'B' } },
-      swipeUp: { action: { character: ',' }, text: '，', center: { x: 0.5, y: 0.23 }, insets: { left: 6.62, right: -6.62 } },
+      swipeUp: { action: { character: ',' }, text: '，', center: { x: 0.5, y: 0.23 }, insets: { left: 2.979, right: -2.979 } },
       swipeDown: { action: { character: '*' }, text: '＊' },
       OnAlphabetic: {
         swipeUp: { text: ',', insets: { left: 0, right: 0 } },

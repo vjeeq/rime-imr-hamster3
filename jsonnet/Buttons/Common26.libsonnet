@@ -31,8 +31,10 @@ common + {
     params: {
       action: { character: ';' },
       text: '；',
+      insets: { left: 5.36, right: -5.36 },
       OnAlphabetic: {
         text: ';',
+        insets: { left: 0, right: 0 },
       },
       swipeUp: { action: { character: "'" } },
     },

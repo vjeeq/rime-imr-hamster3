@@ -101,14 +101,10 @@ local keyboardLayout(isDark, keyboardType) =
           style: basicStyle.systemStyle,
           extraParam: { size: { width: '200/1125' } },
         },
-        {
-          Cell: prepare(commonButtons.commaButton),
-          extraParam: { size: { width: '130/1125' } } + basicStyle.hintStyleSize + { swipeTextFollowSetting: false },
-        },
         keyboardLayoutBuilder.space(prepare(commonButtons.spaceButton), spaceLabel, isDark),
         {
           Cell: prepare(commonButtons.semicolonButton),
-          extraParam: { size: { width: '168.75/1125' } } + basicStyle.hintStyleSize,
+          extraParam: { size: { width: '202.5/1125' } } + basicStyle.hintStyleSize,
         },
         { Cell: prepare(commonButtons.enterButton), style: basicStyle.colorStyle, extraParam: { size: { width: '218.75/1125' } } },
       ],

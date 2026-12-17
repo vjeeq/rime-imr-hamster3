@@ -134,11 +134,11 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'a' },
       uppercased: { action: { character: 'A' } },
-      swipeUp: { action: { character: '~' } },
-      swipeDown: { action: { character: '`' } },
+      swipeUp: { action: { character: '~' }, text: '～' },
+      swipeDown: { action: { character: '@' }, text: '＠' },
       OnAlphabetic: {
-        swipeUp: { action: { character: '~' } },
-        swipeDown: { action: { character: '`' } },
+        swipeUp: { text: '~' },
+        swipeDown: { text: '@' },
       },
       longPress: [
         { action: { character: 'A' } },
@@ -151,8 +151,10 @@ local settings = import '../Settings.libsonnet';
       action: { character: 's' },
       uppercased: { action: { character: 'S' } },
       swipeUp: { action: { character: ':' }, text: '：', center: { x: 0.5, y: 0.23 }, insets: { left: 2.241, right: -2.241 } },
+      swipeDown: { action: { character: '`' }, text: '｀' },
       OnAlphabetic: {
-        swipeUp: { action: { character: ':' }, text: ':', insets: { left: 0, right: 0 } },
+        swipeUp: { text: ':', insets: { left: 0, right: 0 } },
+        swipeDown: { text: '`' },
       },
       longPress: [
         { action: { character: 'S' } },
@@ -165,6 +167,10 @@ local settings = import '../Settings.libsonnet';
       action: { character: 'd' },
       uppercased: { action: { character: 'D' } },
       swipeUp: { action: { character: '"' }, text: '"', center: { x: 0.5, y: 0.23 } },
+      swipeDown: { action: { character: '=' }, text: '＝' },
+      OnAlphabetic: {
+        swipeDown: { text: '=' },
+      },
       longPress: [
         { action: { character: 'D' } },
       ],
@@ -270,9 +276,10 @@ local settings = import '../Settings.libsonnet';
       action: { character: 'z' },
       uppercased: { action: { character: 'Z' } },
       swipeUp: { action: { character: '_' }, text: '——' },
-      swipeDown: { action: { character: '@' } },
+      swipeDown: { action: { character: '+' }, text: '＋' },
       OnAlphabetic: {
-        swipeUp: { action: { character: '_' }, text: '_' },
+        swipeUp: { text: '_' },
+        swipeDown: { text: '+' },
       },
       longPress: [
         { action: { character: 'Z' } },
@@ -284,8 +291,12 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'x' },
       uppercased: { action: { character: 'X' } },
-      swipeUp: { action: { character: '-' }, center: { x: 0.5, y: 0.23 } },
-      swipeDown: { action: { character: '#' } },
+      swipeUp: { action: { character: '-' }, text: '－', center: { x: 0.5, y: 0.23 } },
+      swipeDown: { action: { character: '#' }, text: '＃' },
+      OnAlphabetic: {
+        swipeUp: { text: '-' },
+        swipeDown: { text: '#' },
+      },
       longPress: [
         { action: { character: 'X' } },
       ],
@@ -296,8 +307,12 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'c' },
       uppercased: { action: { character: 'C' } },
-      swipeUp: { action: { character: '+' } },
-      swipeDown: { action: { character: '&' } },
+      swipeUp: { action: { character: '^' }, text: '……', center: { x: 0.5, y: 0.23 } },
+      swipeDown: { action: { character: '&' }, text: '＆' },
+      OnAlphabetic: {
+        swipeUp: { text: '^' },
+        swipeDown: { text: '&' },
+      },
       longPress: [
         { action: { character: 'C' } },
       ],
@@ -308,11 +323,11 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'v' },
       uppercased: { action: { character: 'V' } },
-      swipeUp: { action: { character: '*' } },
+      swipeUp: { action: { character: '\\' }, text: '、', center: { x: 0.5, y: 0.23 }, insets: { left: 2.862, right: -2.862 } },
       swipeDown: { action: { character: '$' }, text: '¥' },
       OnAlphabetic: {
-        swipeUp: { action: { character: '*' }, text: '*' },
-        swipeDown: { action: { character: '$' }, text: '$' },
+        swipeUp: { text: '\\', insets: { left: 0, right: 0 } },
+        swipeDown: { text: '$' },
       },
       longPress: [
         { action: { character: 'V' } },
@@ -324,11 +339,11 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'b' },
       uppercased: { action: { character: 'B' } },
-      swipeUp: { action: { character: '/' } },
-      swipeDown: { action: { character: '\\' }, text: '、', insets: { left: 2.862, right: -2.862 } },
+      swipeUp: { action: { character: ',' }, text: '，', center: { x: 0.5, y: 0.23 }, insets: { left: 6.62, right: -6.62 } },
+      swipeDown: { action: { character: '*' }, text: '＊' },
       OnAlphabetic: {
-        swipeUp: { action: { character: '/' }, text: '/', insets: { left: 0, right: 0 } },
-        swipeDown: { action: { character: '\\' }, text: '\\', insets: { left: 0, right: 0 } },
+        swipeUp: { text: ',', insets: { left: 0, right: 0 } },
+        swipeDown: { text: '*' },
       },
       longPress: [
         { action: { character: 'B' } },
@@ -340,8 +355,12 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'n' },
       uppercased: { action: { character: 'N' } },
-      swipeUp: { action: { character: '=' }, center: { x: 0.5, y: 0.23 } },
-      swipeDown: { action: { character: '%' } },
+      swipeUp: { action: { character: '.' }, text: '。', center: { x: 0.5, y: 0.23 }, insets: { left: 2.736, right: -2.736 } },
+      swipeDown: { action: { character: '%' }, text: '％' },
+      OnAlphabetic: {
+        swipeUp: { text: '.', insets: { left: 0, right: 0 } },
+        swipeDown: { text: '%' },
+      },
       longPress: [
         { action: { character: 'N' } },
       ],
@@ -352,10 +371,11 @@ local settings = import '../Settings.libsonnet';
     params: {
       action: { character: 'm' },
       uppercased: { action: { character: 'M' } },
-      swipeUp: { action: { character: '^' }, text: '……', center: { x: 0.5, y: 0.23 } },
-      swipeDown: { action: { character: '|' } },
+      swipeUp: { action: { character: '/' }, text: '／', center: { x: 0.5, y: 0.23 } },
+      swipeDown: { action: { character: '|' }, text: '｜' },
       OnAlphabetic: {
-        swipeUp: { action: { character: '^' }, text: '^' },
+        swipeUp: { text: '/' },
+        swipeDown: { text: '|' },
       },
       longPress: [
         { action: { character: 'M' } },
